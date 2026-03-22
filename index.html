@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Form</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+width:350px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:10px;
+}
+
+input, select, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+textarea{
+height:80px;
+}
+
+/* ✅ Updated Radio Styling */
+.radio-group{
+margin-top:15px;
+}
+
+.radio-options{
+display:flex;
+justify-content:space-around;
+margin-top:8px;
+}
+
+.radio-options label{
+display:flex;
+align-items:center;
+gap:5px;
+font-weight:normal;
+cursor:pointer;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5a67d8;
+}
+
+</style>
+
+<script>
+
+function validateForm(){
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let rating=document.getElementById("rating").value;
+let feedback=document.getElementById("feedback").value.trim();
+let recommend=document.querySelector('input[name="recommend"]:checked');
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(name==""){
+alert("Please enter name");
+return false;
+}
+
+if(!email.match(emailPattern)){
+alert("Please enter valid email");
+return false;
+}
+
+if(rating==""){
+alert("Please select rating");
+return false;
+}
+
+if(feedback==""){
+alert("Please enter feedback");
+return false;
+}
+
+if(!recommend){
+alert("Please select Yes or No");
+return false;
+}
+
+alert("Feedback Submitted Successfully");
+return true;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Feedback Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Rating</label>
+<select id="rating">
+<option value="">--Select Rating--</option>
+<option>⭐ 1 - Poor</option>
+<option>⭐⭐ 2 - Average</option>
+<option>⭐⭐⭐ 3 - Good</option>
+<option>⭐⭐⭐⭐ 4 - Very Good</option>
+<option>⭐⭐⭐⭐⭐ 5 - Excellent</option>
+</select>
+
+<label>Feedback</label>
+<textarea id="feedback"></textarea>
+
+<div class="radio-group">
+<label>Would you recommend us?</label>
+
+<div class="radio-options">
+<label>
+<input type="radio" name="recommend"> Yes
+</label>
+
+<label>
+<input type="radio" name="recommend"> No
+</label>
+</div>
+
+</div>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
